@@ -1,3 +1,3 @@
-Welcome to the threadmind wiki!
+Welcome to the DuckCup wiki!
 
-[User guide](#)
+[User guide](https://github.com/antoinsader/threadmind/wiki/user_guide)

@@ -1,6 +1,24 @@
-﻿# DuckCup User Guide
+# DuckCup User Guide
 
 Welcome to DuckCup! This guide walks you through every feature of the application so you can get the most value out of your connected accounts and datasets. Whether you are just getting started or looking for tips on advanced analysis, this document covers it all.
+
+---
+
+## Table of Contents
+
+- [About The Application](#about-the-application)
+- [Navigation And The Tab Bar](#navigation-and-the-tab-bar)
+- [Command Palette](#command-palette)
+- [Login](#login)
+- [Home Page](#home-page)
+- [User Accounts](#user-accounts)
+- [Emails](#emails)
+- [Telegram](#telegram)
+- [Datasets](#datasets)
+- [Profile](#profile)
+- [Tips And Best Practices](#tips-and-best-practices)
+
+---
 
 ## About The Application
 
@@ -27,7 +45,10 @@ DuckCup is a platform for connecting your communication channels, browsing your 
 - Manage open pages as tabs and reorder them to match your workflow.
 
 ### High-Level Architecture Diagram
+
 ![DuckCup high-level architecture](user_guide_assets/app-overview.png)
+
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
 
 ---
 
@@ -36,9 +57,8 @@ DuckCup is a platform for connecting your communication channels, browsing your 
 DuckCup uses a tab-based navigation system. Every page you visit opens as a tab in the top bar, and you can have multiple pages open at the same time without losing your place.
 
 ### Working With Tabs
+
 ![Tabs navigation](user_guide_assets/tabs_navigation.gif)
-
-
 
 - Click any page in the left sidebar to open it as a tab.
 - Click a tab to switch to that page.
@@ -53,8 +73,9 @@ DuckCup uses a tab-based navigation system. Every page you visit opens as a tab 
 
 The theme toggle button in the top navigation bar switches between dark mode (the default) and light mode. Your preference is saved locally and remembered across sessions.
 
-
 ![Light/Dark mode](user_guide_assets/theme_toggle.gif)
+
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
 
 ---
 
@@ -63,7 +84,6 @@ The theme toggle button in the top navigation bar switches between dark mode (th
 The command palette is a quick-action search bar built into the top navigation. It lets you navigate to any page or trigger common actions without reaching for the mouse.
 
 ![Command bar](user_guide_assets/command.gif)
-
 
 ### How To Use It
 
@@ -91,6 +111,8 @@ In addition to navigation, there are action commands:
 - You do not need to type the exact command name. The search is fuzzy and matches against keywords and descriptions.
 - Use the command palette to jump between pages instead of clicking the sidebar each time.
 
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
+
 ---
 
 ## Login
@@ -98,7 +120,6 @@ In addition to navigation, there are action commands:
 The Login page is the entry point to the application. Most pages require authentication, so logging in is your first step. You can either sign in with an existing account or register a brand new one from the same screen.
 
 ![Login](user_guide_assets/login.gif)
-
 
 ### Signing In
 
@@ -119,7 +140,7 @@ The Login page is the entry point to the application. Most pages require authent
 - Returning user logs in to continue analysis from a previous session.
 - User sees a login error and retries with corrected credentials.
 
-
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
 
 ---
 
@@ -127,9 +148,8 @@ The Login page is the entry point to the application. Most pages require authent
 
 The Home page is your dashboard. It gives you a quick snapshot of the application state, lets you manage accounts and datasets at a glance, and is where you configure the API keys that unlock AI-powered features.
 
-
-
 ### Application Status Card
+
 ![Login](user_guide_assets/user_card.png)
 
 At the top of the Home page you will see a status card showing:
@@ -161,7 +181,6 @@ The API Keys card at the bottom of the Home page is where you configure Hugging 
 
 ![user_keys](user_guide_assets/user_keys.png)
 
-
 - Shows account meta information when valid.
 - Status indicator: **Valid** (green) or **Not valid or not set**.
 - If not set: click **Set token** to open the key entry popup.
@@ -175,6 +194,7 @@ The API Keys card at the bottom of the Home page is where you configure Hugging 
 - Set your Hugging-Face or Pollinations token once to unlock cluster summarization for all datasets.
 - Delete an expired Pollination key and replace it with a new one.
 
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
 
 ---
 
@@ -214,6 +234,8 @@ Click the trash icon on an account card. A confirmation popup appears before per
 - Add Telegram to access group message analysis.
 - Delete an account you no longer use.
 
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
+
 ---
 
 ## Emails
@@ -227,7 +249,6 @@ The left sidebar lists all your Gmail accounts. Expanding an account shows the m
 
 ![emails_sidebar](user_guide_assets/emails_sidebar.gif)
 
-
 - Clicking an account scrolls the main page to that account's card.
 - Clicking a child email row opens the email details popup directly.
 - The sidebar loads email previews when you click an account or expand the sidebar.
@@ -235,7 +256,6 @@ The left sidebar lists all your Gmail accounts. Expanding an account shows the m
 ### Account Email Card
 
 ![emails_card](user_guide_assets/emails_card.png)
-
 
 Each Gmail account gets its own card in the main area containing:
 - A **criteria panel** for building a query.
@@ -247,7 +267,6 @@ Each Gmail account gets its own card in the main area containing:
 Before loading emails, you can narrow your query with these filters:
 
 ![emails_filter](user_guide_assets/emails_filter.gif)
-
 
 - **Sender** — type a sender's name or email address. Autocomplete suggestions are loaded from your inbox metadata.
 - **Subject** — type a subject keyword. Autocomplete suggestions are also available covering known subjects.
@@ -282,7 +301,6 @@ Click any row to open the full email details popup:
 
 ![email_details](user_guide_assets/email_details.png)
 
-
 - All email fields are displayed in a structured view (sender, date, subject, flags, body).
 - Click **Show HTML** to open the original rendered email in a separate popup.
 - HTML interactivity is disabled by default (links and buttons are non-clickable) as a security measure to protect you from malicious content. You can toggle interactivity on if needed, but use caution with unknown senders.
@@ -305,6 +323,8 @@ Once you are satisfied with the filtered result, click the **Save as dataset** b
 - Save a monthly inbox slice as a dataset for keyword extraction.
 - Use the sender autocomplete to quickly find the right person without typing a full address.
 
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
+
 ---
 
 ## Telegram
@@ -323,7 +343,6 @@ All Telegram accounts appear in the sidebar. Each account expands to show the ac
 
 ![telegram_senders.gif](user_guide_assets/telegram_senders.gif)
 
-
 Inside each account card you will see a list of entity chips (senders):
 - Each chip shows the entity name and its fetched message count (0 if inactive).
 - Click a chip to fetch its messages. Selected entities are highlighted.
@@ -333,11 +352,9 @@ Inside each account card you will see a list of entity chips (senders):
 - You can select multiple entities at the same time and their messages will all appear in the table below combined.
 - For each selected entity, use the **Message limit** dropdown (options: 50, 100, 200, 500, 1000) to control how many messages from that entity are loaded. The default is 100.
 
-
 ### Date Filters
 
 ![tg_dates](user_guide_assets/tg_dates.gif)
-
 
 Use the date filter buttons above the table to narrow messages by time window:
 - **Last hour / Last 3 hours / Last 12 hours** — very recent content.
@@ -346,19 +363,19 @@ Use the date filter buttons above the table to narrow messages by time window:
 
 Only one preset date filter is active at a time. Selecting a different preset replaces the previous one.
 
-Alternatively, use the **specific date range** inputs to set an explicit start and end date. 
-This mode is direct and intentional: whatever you enter is applied exactly with no rounding. 
+Alternatively, use the **specific date range** inputs to set an explicit start and end date.
+This mode is direct and intentional: whatever you enter is applied exactly with no rounding.
 Using an explicit range deactivates the preset buttons, and activating a preset clears the explicit range.
 
 Date filter row counts update whenever you change your sender selection, so the number on each button always reflects the messages visible with your current sender filter.
 
 ### Keywords filter
+
 ![telegram_keywords](user_guide_assets/tg_keywords.gif)
 
 Each chip shows a keyword represented in the messages and how many messages contain it.
-Click one or more keyword chips to show their associated messages in the table. 
+Click one or more keyword chips to show their associated messages in the table.
 This is useful for quickly isolating messages that discuss a specific person or organization.
-
 
 ### Message Table Columns
 
@@ -387,10 +404,10 @@ Click any message row to open a full details popup showing all message fields. I
 Each entity also has a details button that opens a full record: chat ID, chat name, chat type, and any additional metadata stored.
 
 ### Collapsable cards
+
 ![collapsable_cards](user_guide_assets/tg_collapsable.gif)
 
 Take benefit from the collapsing cards if you want to have better view.
-
 
 ### Saving As A Dataset
 
@@ -409,6 +426,8 @@ Once you have selected senders and applied date filters to define your scope:
 - Use entity analysis chips to find all messages mentioning a specific organization.
 - Open a message with media to preview an image or video without leaving the app.
 - Use explicit date range to pull messages from an exact two-week window.
+
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
 
 ---
 
@@ -432,7 +451,7 @@ Clicking an operation link in the sidebar scrolls directly to that operation sec
 
 Use these filters before running operations to scope the analysis to a subset of the data:
 
-**Sender filter chips** — a chip for each unique sender in the dataset. Select one or more to filter rows to those senders. selecting a sender will update the other filters' counts. Deselect all chips to go back to all senders. 
+**Sender filter chips** — a chip for each unique sender in the dataset. Select one or more to filter rows to those senders. selecting a sender will update the other filters' counts. Deselect all chips to go back to all senders.
 
 ![filter by sender](user_guide_assets/filter_by_sender.png)
 
@@ -442,30 +461,25 @@ You can choose one of the preset data filters:
 - Last hour / Last 3 hours / Last 12 hours
 - Today / Yesterday / Last week / Last 3 weeks
 - Last month / Last 6 months / Last year
+
 ![date filters preset](user_guide_assets/preset_date_filters.png)
 
-You can only choose one. 
+You can only choose one.
 Whenever you choose one, the dates inside `filter with specific date range` would be empty.
 When you choose a filter, the `filter by sender` filter will be having only senders that their messages in the date range.
 
-
-**Specific date range** 
+**Specific date range**
 You can choose explicit start or end date.
 Using this deactivates `Date filter presets` filter.
 
+**Filter by Entity**
+Here you can see the different entities included inside your dataset. the entities are grouped into category, each category represent the group type.
 
-**Filter by Entity** 
-Here you can see the different entities included inside your dataset. the entities are grouped into category, each category represent the group type. 
-
-> In backend, we are using spacy NER. Entity types would not be 100% accurate. 
+> In backend, we are using spacy NER. Entity types would not be 100% accurate.
 
 ![dataset keywords filter](user_guide_assets/dataset_keywords_filter.gif)
 
-
 You can select an entity and the datatable will show only messages/emails containing this keyword.
-
-
-
 
 All operations use the filtered subset, not the full dataset.
 
@@ -524,8 +538,6 @@ The controls and algorithm options are identical to Clusters Per Sender. The key
 
 **Output:** A grid of cluster cards. Each card shows a cluster title, document count, a sender breakdown summary (which senders contributed to this cluster), and an expandable messages table.
 
-
-
 ### AI Features On Cluster Cards
 
 Every cluster card (from both Clusters Per Sender and Clusters All) has two AI-powered actions. These require a valid Hugging Face or Pollination API key set on the Home page.
@@ -537,10 +549,7 @@ Every cluster card (from both Clusters Per Sender and Clusters All) has two AI-p
 4. Click **Generate**. The AI returns a descriptive title for the cluster.
 5. You can run it multiple times to get a better result or refine further.
 
-
 ![refine title](user_guide_assets/refine_title.gif)
-
-
 
 **Summarize Cluster**
 1. Click the summarize button on a cluster card.
@@ -549,6 +558,7 @@ Every cluster card (from both Clusters Per Sender and Clusters All) has two AI-p
 4. Click **Summarize**. The summary text appears inside the card.
 
 ![Summarize cluster](user_guide_assets/summarize_cluster.gif)
+
 ---
 
 ### Operation: Summarize Messages Groups
@@ -577,6 +587,8 @@ This is especially powerful when you want to summarize a specific conversation t
 - Apply a date filter then re-run clustering to compare this month versus last month in the same dataset.
 - Use LDA if you expect messages to belong to multiple topics at once.
 
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
+
 ---
 
 ## Profile
@@ -594,6 +606,8 @@ The Profile page shows your current session information and gives you a clean wa
 Click the **Logout** button to end your session. This clears all locally cached email data, calls the logout endpoint on the server, and redirects you to the Login page. A success or error toast is shown.
 
 You can also log out from the command palette by typing "logout".
+
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>
 
 ---
 
@@ -625,3 +639,5 @@ You can also log out from the command palette by typing "logout".
 - The command palette is the fastest way to switch between pages.
 - Type partial words — "tele" will match "Telegram messages", "data" will match "Datasets".
 - Use "add account" from the palette when you want to connect a new provider without navigating to the Accounts page first.
+
+<sub>[↑ Back to top](#duckcup-user-guide)</sub>

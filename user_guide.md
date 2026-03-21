@@ -424,59 +424,68 @@ The left sidebar lists all your datasets. Each dataset shows its name and messag
 - **Clusters all**
 - **Summarize messages groups**
 
+![dataset sidebar navigation](user_guide_assets/dataset_sidebar.gif)
+
 Clicking an operation link in the sidebar scrolls directly to that operation section on the page without needing to scroll manually.
-
-### Main Dataset Table
-
-After selecting a dataset, the main section shows all its rows.
-
-**Email dataset columns:**
-- Subject, Date, Sender email, Sender signature, Flags, Contains attachment, Content preview.
-
-**Telegram dataset columns:**
-- Entity name, Message date, Sender username, Message text, Message clean text (hidden by default but searchable).
-
-Click any row to open the full details popup (email popup for Gmail datasets, message popup for Telegram datasets).
 
 ### Dataset-Level Filters
 
 Use these filters before running operations to scope the analysis to a subset of the data:
 
-**Sender filter chips** — a chip for each unique sender in the dataset. Select one or more to restrict rows to those senders. Only 5 chips are shown at first. Click **Show more** to reveal 5 more at a time. Deselect all chips to go back to all senders.
+**Sender filter chips** — a chip for each unique sender in the dataset. Select one or more to filter rows to those senders. selecting a sender will update the other filters' counts. Deselect all chips to go back to all senders. 
+
+![filter by sender](user_guide_assets/filter_by_sender.png)
 
 **Date filter presets:**
+
+You can choose one of the preset data filters:
 - Last hour / Last 3 hours / Last 12 hours
 - Today / Yesterday / Last week / Last 3 weeks
 - Last month / Last 6 months / Last year
+![date filters preset](user_guide_assets/preset_date_filters.png)
 
-**Specific date range** — set an explicit start and end date. Using this deactivates presets, and switching to a preset clears the custom range.
+You can only choose one. 
+Whenever you choose one, the dates inside `filter with specific date range` would be empty.
+When you choose a filter, the `filter by sender` filter will be having only senders that their messages in the date range.
 
-The active filter is shown as a label so you always know what scope is currently applied. All operations use the filtered subset, not the full dataset.
+
+**Specific date range** 
+You can choose explicit start or end date.
+Using this deactivates `Date filter presets` filter.
+
+
+**Filter by Entity** 
+Here you can see the different entities included inside your dataset. the entities are grouped into category, each category represent the group type. 
+
+> In backend, we are using spacy NER. Entity types would not be 100% accurate. 
+
+![dataset keywords filter](user_guide_assets/dataset_keywords_filter.gif)
+
+
+You can select an entity and the datatable will show only messages/emails containing this keyword.
+
+
+
+
+All operations use the filtered subset, not the full dataset.
 
 ### Deleting A Dataset
 
 Click the **Delete dataset** button in the section header. A confirmation popup appears before permanent deletion.
 
+> !Deletion will delete your dataset file.
+
 ---
 
 ### Operation: Dataset Keywords
 
-This operation extracts the most significant terms from the dataset to give you a rapid topic overview.
+This operation extracts the most significant terms from the dataset to give you a rapid topic overview. It will extract using TF-IDF scoring.
 
 **Controls:**
 - **N-grams count** — how many top terms to return (default: 100, must be a positive integer).
-- **Refresh** button — runs the standard extractor that scores terms by frequency.
-- **Advanced key extractor** button — runs a higher-quality method similar to TF-IDF that weights terms by how unique they are across the whole dataset.
+- **Advanced key extractor** button — runs a KeyBert keyword extractor instead of TF-IDF.
 
 **Output:** A grid of keyword chips. Each chip shows the term and its relevance score formatted to 4 decimal places. Higher score = more significant term.
-
-**Tips:**
-- Start with 100 terms to get a wide topic map, then reduce to 20–30 to see only the clearest themes.
-- The advanced extractor is slower but produces more meaningful scores for datasets with varied content.
-
-### Suggested Image Slots
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-keywords-output.png`
-- [GIF_PLACEHOLDER] `user_guide_assets/datasets-keywords-flow.gif`
 
 ---
 
@@ -503,9 +512,7 @@ Groups the messages from each sender into topic clusters independently. The resu
 - Document count
 - Expandable messages datatable with the full rows in that cluster
 
-### Suggested Image Slots
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-clusters-per-sender.png`
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-cluster-card.png`
+![cluster per sender](user_guide_assets/cluster_per_sender.png)
 
 ---
 
@@ -516,6 +523,8 @@ Clusters every message in the dataset together regardless of sender. The result 
 The controls and algorithm options are identical to Clusters Per Sender. The key difference is sender identity is ignored — every message is treated equally. This is the best operation when you want a bird's eye view of what the entire dataset is about.
 
 **Output:** A grid of cluster cards. Each card shows a cluster title, document count, a sender breakdown summary (which senders contributed to this cluster), and an expandable messages table.
+
+
 
 ### AI Features On Cluster Cards
 
@@ -528,18 +537,18 @@ Every cluster card (from both Clusters Per Sender and Clusters All) has two AI-p
 4. Click **Generate**. The AI returns a descriptive title for the cluster.
 5. You can run it multiple times to get a better result or refine further.
 
+
+![refine title](user_guide_assets/refine_title.gif)
+
+
+
 **Summarize Cluster**
 1. Click the summarize button on a cluster card.
 2. Choose provider and model.
 3. Review token cost estimates (input + output).
 4. Click **Summarize**. The summary text appears inside the card.
 
-### Suggested Image Slots
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-clusters-all.png`
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-cluster-ai-title.png`
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-cluster-summarize.png`
-- [GIF_PLACEHOLDER] `user_guide_assets/datasets-cluster-generate-title.gif`
-
+![Summarize cluster](user_guide_assets/summarize_cluster.gif)
 ---
 
 ### Operation: Summarize Messages Groups
@@ -555,11 +564,6 @@ This is the most flexible analysis tool on the page. Instead of summarizing a wh
 6. The summary answer is displayed in a text area below.
 
 This is especially powerful when you want to summarize a specific conversation thread, a batch of messages on a single topic, or a curated sample you selected by hand rather than trusting the automatic clustering.
-
-### Suggested Image Slots
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-summarize-groups.png`
-- [IMAGE_PLACEHOLDER] `user_guide_assets/datasets-summarize-prompt-preview.png`
-- [GIF_PLACEHOLDER] `user_guide_assets/datasets-summarize-custom-selection.gif`
 
 ---
 
@@ -590,9 +594,6 @@ The Profile page shows your current session information and gives you a clean wa
 Click the **Logout** button to end your session. This clears all locally cached email data, calls the logout endpoint on the server, and redirects you to the Login page. A success or error toast is shown.
 
 You can also log out from the command palette by typing "logout".
-
-### Suggested Image Slots
-- [IMAGE_PLACEHOLDER] `user_guide_assets/profile-page.png`
 
 ---
 
